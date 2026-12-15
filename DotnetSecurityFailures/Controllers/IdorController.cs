@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using DotnetSecurityFailures.Models;
-using System.Security.Cryptography;
+//using System.Security.Cryptography;
 
 namespace DotnetSecurityFailures.Controllers;
 
@@ -56,8 +56,9 @@ public class IdorController : VulnerabilityDemoControllerBase
         // VULNERABILITY: Directly using user-provided role without validation
         var user = new User
         {
-	    Id = RandomNumberGenerator.GetInt32(1000, 10000);
-            Name = request.Username,
+	//    Id = RandomNumberGenerator.GetInt32(1000, 10000);
+            Id=new Random().Next(1000, 9999),
+	    Name = request.Username,
             Email = request.Email,
             Password = $"hashed_{request.Password}",
             Role = request.Role ?? "User" // User can control this!
